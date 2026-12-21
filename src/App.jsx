@@ -1,6 +1,6 @@
 import { Github, Linkedin, Mail, FileText, Heading3 } from "lucide-react";
 import { FaEnvelope } from "react-icons/fa";
-import React from "react";
+import React, { useState } from "react";
 
 
 // --- Publications data + helpers ---
@@ -17,6 +17,10 @@ const publications = [
     year: 2026,
     title: "Structured Machine Theory of Mind from Agent Trajectories",
     venue: "Transactions on Machine Learning Research (TMLR), 10/2026",
+    video: {
+      id: "T9ma5yIzRDE",
+      title: "Inferring Beliefs and Desires from How People Move | Structured Machine Theory of Mind (TMLR)",
+    },
     authors: [
       "Nigel Doering", "Rahath Malladi", "Arshia Sangwan",
       "M Tanjid Hasan Tonmoy", "Jacob Doan", "David Danks", "Tauhidur Rahman",
@@ -171,6 +175,50 @@ function ExperienceTimeline() {
         ))}
       </div>
     </div>
+  );
+}
+
+function VideoEmbed({ id, title }) {
+  const [playing, setPlaying] = useState(false);
+  return (
+    <figure className="w-full">
+      <div className="relative aspect-video overflow-hidden rounded-xl bg-earth-900 shadow-soft">
+        {playing ? (
+          <iframe
+            className="absolute inset-0 h-full w-full"
+            src={`https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0`}
+            title={title}
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        ) : (
+          <button
+            type="button"
+            onClick={() => setPlaying(true)}
+            className="group absolute inset-0 h-full w-full"
+            aria-label={`Play video: ${title}`}
+          >
+            <img
+              src={`https://i.ytimg.com/vi/${id}/maxresdefault.jpg`}
+              alt=""
+              loading="lazy"
+              className="h-full w-full object-cover transition duration-300 group-hover:scale-[1.03]"
+            />
+            <span className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent" />
+            <span className="absolute bottom-3 left-3 flex items-center gap-1.5 rounded-full bg-white/95 py-1.5 pl-2 pr-3 text-sm font-medium text-brand-700 shadow-lg transition group-hover:bg-white group-hover:scale-105">
+              <svg viewBox="0 0 24 24" className="h-4 w-4 fill-brand-600" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              Watch
+            </span>
+          </button>
+        )}
+      </div>
+      <figcaption className="mt-2 text-sm text-earth-600">
+        Watch the video overview
+      </figcaption>
+    </figure>
   );
 }
 
@@ -363,6 +411,8 @@ export default function App() {
                   key={pub.title}
                   className="rounded-xl2 border border-earth-200 bg-white p-5 shadow-soft"
                 >
+                  <div className={pub.video ? "grid gap-6 md:grid-cols-[minmax(0,1fr)_minmax(0,22rem)] md:items-center" : ""}>
+                  <div>
                   <div className="text-lg text-earth-900">
                     <span
                       className="font-medium"
@@ -387,6 +437,9 @@ export default function App() {
                       ))}
                     </div>
                   )}
+                  </div>
+                  {pub.video && <VideoEmbed {...pub.video} />}
+                  </div>
                 </li>
               ))}
           </ol>
