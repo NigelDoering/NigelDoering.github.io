@@ -14,3 +14,6 @@
   ::selection { @apply bg-meadow-300 text-earth-900; }
 }
 
+
+/* Keep anchored sections clear of the sticky top bar. */
+html { scroll-padding-top: 5rem; scroll-behavior: smooth; }
