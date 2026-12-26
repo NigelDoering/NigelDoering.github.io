@@ -1,6 +1,8 @@
 import { Github, Linkedin, Mail, FileText, Heading3 } from "lucide-react";
 import { FaEnvelope } from "react-icons/fa";
 import React, { useState } from "react";
+import { PhotographyTeaser } from "./Photography";
+import { SiteHeader, SiteFooter } from "./Layout";
 
 
 // --- Publications data + helpers ---
@@ -237,22 +239,7 @@ function formatAuthors(authors) {
 export default function App() {
   return (
     <div className="min-h-screen bg-earth-50 text-earth-900">
-      {/* Top nav (same layout, light theme) */}
-      <header className="sticky top-0 z-20 border-b border-earth-200 bg-earth-50/80 backdrop-blur">
-        <div className="mx-auto max-w-screen px-4 py-4 flex items-center justify-between">
-          <a href="/" className="text-brand-700 font-semibold tracking-tight">Nigel Doering</a>
-          <nav className="hidden sm:flex items-center gap-6 text-sm">
-            <a href="#pubs" className="hover:text-brand-700">Research</a>
-            <a href="#experience" className="hover:text-brand-700">Experience</a>
-            <a
-              href="#contact"
-              className="px-3 py-1.5 rounded-lg bg-brand text-white font-medium shadow-soft hover:opacity-95"
-            >
-              Contact
-            </a>
-          </nav>
-        </div>
-      </header>
+      <SiteHeader />
 
       {/* Hero (same layout, light surfaces) */}
       <main className="mx-auto max-w-screen px-4">
@@ -490,6 +477,7 @@ export default function App() {
           </div>
         </section>
 
+        <PhotographyTeaser />
 
         <section id="contact" className="py-10 border-t border-earth-200">
           <h2 className="text-2xl font-semibold text-brand-700 mb-6">Contact</h2>
@@ -502,11 +490,7 @@ export default function App() {
         </section>
       </main>
 
-      <footer className="mt-8 border-t border-earth-200">
-        <div className="mx-auto max-w-screen px-4 py-8 text-sm text-earth-700/80">
-          © {new Date().getFullYear()} Nigel Doering · San Diego, CA
-        </div>
-      </footer>
+      <SiteFooter />
     </div>
   );
 }

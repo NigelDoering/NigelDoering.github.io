@@ -1,10 +1,6 @@
-*.aux
-*.log
-*.out
-*.fls
-*.fdb_latexmk
-*.synctex.gz
-
-# Build output (published copy lives in public/cv.pdf) and old CV backup
-cv.pdf
-cv-previous.pdf
+# Only the main CV source is tracked (the published PDF lives in public/cv.pdf).
+# Everything else here stays local: job-specific CVs, application notes,
+# LaTeX build files, and old backups.
+*
+!.gitignore
+!cv.tex

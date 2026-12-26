@@ -1,0 +1,1 @@
+import{b as t,j as e,R as a,S as s,c as r,a as o}from"./index-CJG0j_ru.js";t.createRoot(document.getElementById("root")).render(e.jsx(a.StrictMode,{children:e.jsxs("div",{className:"min-h-screen bg-earth-50 text-earth-900",children:[e.jsx(s,{base:"/"}),e.jsx(r,{}),e.jsx(o,{})]})}));
