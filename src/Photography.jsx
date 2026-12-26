@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { albums } from "./photoAlbums";
 
 function Lightbox({ album, index, onClose, onStep }) {
@@ -29,6 +29,37 @@ function Lightbox({ album, index, onClose, onStep }) {
     });
   }, [album, index, total]);
 
+  // Touch swipe: the photo follows the finger horizontally; release past the
+  // threshold to change photo, otherwise it snaps back.
+  const touch = useRef(null);
+  const [dragX, setDragX] = useState(0);
+  const SWIPE_THRESHOLD = 50;
+
+  const onTouchStart = (e) => {
+    if (e.touches.length !== 1) return; // leave pinch-zoom alone
+    const t = e.touches[0];
+    touch.current = { x: t.clientX, y: t.clientY, horizontal: null };
+  };
+  const onTouchMove = (e) => {
+    const start = touch.current;
+    if (!start || e.touches.length !== 1) return;
+    const t = e.touches[0];
+    const dx = t.clientX - start.x;
+    const dy = t.clientY - start.y;
+    if (start.horizontal === null && (Math.abs(dx) > 8 || Math.abs(dy) > 8)) {
+      start.horizontal = Math.abs(dx) > Math.abs(dy);
+    }
+    if (start.horizontal) setDragX(dx);
+  };
+  const onTouchEnd = () => {
+    const start = touch.current;
+    touch.current = null;
+    if (start?.horizontal && Math.abs(dragX) > SWIPE_THRESHOLD) {
+      onStep(dragX < 0 ? 1 : -1);
+    }
+    setDragX(0);
+  };
+
   const arrow =
     "absolute top-1/2 -translate-y-1/2 flex h-11 w-11 items-center justify-center rounded-full bg-white/10 text-white text-2xl hover:bg-white/25 transition";
 
@@ -39,11 +70,22 @@ function Lightbox({ album, index, onClose, onStep }) {
       aria-modal="true"
       aria-label={`${album.title}, photo ${index + 1} of ${total}`}
       onClick={onClose}
+      onTouchStart={onTouchStart}
+      onTouchMove={onTouchMove}
+      onTouchEnd={onTouchEnd}
+      onTouchCancel={onTouchEnd}
+      style={{ touchAction: "pan-y pinch-zoom" }}
     >
       <img
+        key={photo.file}
         src={`/photos/${album.slug}/full/${photo.file}`}
         alt={`${album.title}, photo ${index + 1} of ${total}`}
-        className="max-h-[88vh] max-w-full rounded-lg object-contain shadow-2xl"
+        className="max-h-[88vh] max-w-full rounded-lg object-contain shadow-2xl select-none"
+        style={{
+          transform: `translateX(${dragX}px)`,
+          transition: dragX === 0 ? "transform 200ms ease-out" : "none",
+        }}
+        draggable={false}
         onClick={(e) => e.stopPropagation()}
       />
       <button
