@@ -108,7 +108,7 @@ const experiences = [
     role: "Data Scientist",
     company: "Naval Information Warfare Center Pacific",
     location: "San Diego, CA",
-    date: "Aug 2021 – Present",
+    date: "Aug 2021 – May 2025",
     description:
       "Advanced to a full-time data scientist role leading dual focus areas in software development and applied machine learning research. Designed and deployed robust Python-based applications with integrated ML models for operational settings. Authored and pursued applied research grants on Navy-specific challenges—maritime anomaly detection, object tracking under adversarial conditions, and improving tactical network reliability—while partnering across departments and with senior leadership to launch new initiatives. Additionally served as a qualitative researcher, producing a 40-page strategic report to guide the Navy METOC community's transition to cloud services.",
     skills: [
